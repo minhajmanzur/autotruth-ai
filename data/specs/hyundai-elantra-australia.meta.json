@@ -6,5 +6,12 @@
   "title": "Hyundai Elantra Specifications (Hyundai Australia, undated)",
   "source_url": "https://www.hyundai.com/content/dam/hyundai/au/en/models/elantra/docs/Hyundai_Elantra_Specifications_Sheet.pdf",
   "file": "hyundai-elantra-australia.pdf",
-  "download_url": "https://www.hyundai.com/content/dam/hyundai/au/en/models/elantra/docs/Hyundai_Elantra_Specifications_Sheet.pdf"
+  "download_url": "https://www.hyundai.com/content/dam/hyundai/au/en/models/elantra/docs/Hyundai_Elantra_Specifications_Sheet.pdf",
+  "image": {
+    "file": "hyundai-elantra-cn7.jpg",
+    "credit": "Dinkun Chen",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:HYUNDAI_ELANTRA_CN7_China_(2).jpg"
+  }
 }

@@ -6,5 +6,12 @@
   "title": "Toyota Camry Hybrid Technical Specifications (Toyota UK media, 2021)",
   "source_url": "https://media.toyota.co.uk/wp-content/uploads/sites/5/2021/03/1614162882210222MCamryTechSpec.pdf",
   "file": "toyota-camry-2021-uk.pdf",
-  "download_url": "https://media.toyota.co.uk/wp-content/uploads/sites/5/2021/03/1614162882210222MCamryTechSpec.pdf"
+  "download_url": "https://media.toyota.co.uk/wp-content/uploads/sites/5/2021/03/1614162882210222MCamryTechSpec.pdf",
+  "image": {
+    "file": "toyota-camry-hybrid-xv70.jpg",
+    "credit": "Matti Blume",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Toyota_Camry_Hybrid,_Ribnitz-Damgarten_(LRM_20200504_165212).jpg"
+  }
 }

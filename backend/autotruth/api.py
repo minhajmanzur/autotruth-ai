@@ -90,6 +90,14 @@ def spec_file(file: str) -> FileResponse:
     return FileResponse(path, media_type="application/pdf", content_disposition_type="inline")
 
 
+@app.get("/api/vehicle-images/{file}")
+def vehicle_image(file: str) -> FileResponse:
+    path = config.VEHICLE_IMAGES_DIR / file
+    if not re.fullmatch(r"[\w.\-]+\.(jpg|jpeg|png|webp)", file) or not path.is_file():
+        raise HTTPException(404, "Unknown image")
+    return FileResponse(path, headers={"Cache-Control": "public, max-age=86400"})
+
+
 @app.post("/api/library/upload")
 async def upload_spec(file: UploadFile = File(...), make: str = Form(...), model: str = Form(...),
                       year: int | None = Form(None), market: str | None = Form(None)) -> dict:

@@ -10,6 +10,7 @@ load_dotenv(ROOT / ".env")
 
 DATA_DIR = Path(os.getenv("AUTOTRUTH_DATA_DIR", ROOT / "data"))
 SPECS_DIR = DATA_DIR / "specs"
+VEHICLE_IMAGES_DIR = DATA_DIR / "vehicle-images"
 REVIEWS_DIR = DATA_DIR / "reviews"
 DB_PATH = Path(os.getenv("AUTOTRUTH_DB", DATA_DIR / "autotruth.db"))
 EVAL_RESULTS = ROOT / "eval" / "results" / "latest.json"

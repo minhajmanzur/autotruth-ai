@@ -50,6 +50,7 @@ class SpecDoc:
     variants: list[str] = field(default_factory=list)  # column-table sheets: powertrains, body styles, grades
     source_url: str | None = None
     aliases: list[str] = field(default_factory=list)   # other names reviewers use for the model: "330i", "C-Class"
+    image: dict | None = None   # photo of the vehicle in data/vehicle-images: file, credit, license, license_url, source_url
 
 
 @dataclass
@@ -539,7 +540,7 @@ def _parse_table(path: Path, pages: list[list[dict]], body: float, meta: dict) -
     title = meta.get("title") or f"{meta.get('year') or ''} {meta['make']} {meta['model']} specifications".strip()
     doc = SpecDoc(id=doc_id, file=path.name, title=title, make=meta["make"], model=meta["model"], year=meta.get("year"),
                   market=meta.get("market"), trims=[], pages=len(pages), variants=variants, source_url=meta.get("source_url"),
-                  aliases=meta.get("aliases") or [])
+                  aliases=meta.get("aliases") or [], image=meta.get("image"))
     return doc, chunks, facts
 
 
@@ -662,7 +663,8 @@ def parse_pdf(path: Path) -> tuple[SpecDoc, list[Chunk], list[Fact]]:
     flush()
 
     doc = SpecDoc(id=doc_id, file=path.name, title=title, make=meta["make"], model=meta["model"],
-                  year=meta.get("year"), market=meta.get("market"), trims=trims, pages=len(pages))
+                  year=meta.get("year"), market=meta.get("market"), trims=trims, pages=len(pages),
+                  image=meta.get("image"))
     pdf.close()
     return doc, chunks, facts
 

@@ -29,6 +29,7 @@ More in [docs/screenshots](docs/screenshots): cross-review disagreements, the sp
 - 📌 **Exact citations**: document, page, section and the verbatim line for every verdict
 - 🥊 **Disagreement detection**: finds where two reviewers contradict each other and which one the manufacturer backs
 - 🚙 **Six real cars included**: Toyota Corolla, Toyota Camry, Hyundai Elantra, BMW 3 Series, Mercedes-Benz C 300, Nissan Altima
+- 🖼️ **Vehicle photo**: the identified car is shown next to its verdicts, with the photographer and licence credited
 - 💻 **Runs offline**: no API key needed; an LLM extractor is optional
 
 ## 🛠️ What it does
@@ -112,6 +113,8 @@ A claim is then checked per variant: "0-62 mph in 7.4 seconds" comes back *parti
 
 Where a sheet leaves a unit unstated, the sidecar declares it (`"default_units": {"torque": "lb-ft"}` for the Mercedes page) rather than the code guessing. Model nicknames reviewers use go in `"aliases"` (`"330i"`, `"C-Class"`).
 
+**Vehicle photos.** A sidecar can name a photo in `data/vehicle-images/` under `"image"` (`file`, `credit`, `license`, `license_url`, `source_url`); the results view shows it with that credit. The fictional demo vehicles have none, so no photo is shown for them.
+
 `scripts/seed_real_cars.py` posts test claims for these six cars (written for this project, some deliberately wrong) and can fetch real review URLs. To add another car, use the Spec library tab for a PDF, or drop a PDF or saved HTML page in `data/specs/` with a sidecar `name.meta.json` (`make`, `model`, `year`, `market`, `source_url`).
 
 **What a real review showed.** Running a published 2019 road test of the Corolla against the 2026 sheet produced about 20 "contradictions". Most are not reviewer errors: the car's figures changed between model years (180 hp then, 176 bhp now), the review never states its model year, and the offline extractor mislabelled several figures in dense prose ("L 4,650 mm, W 1,790 mm" all read as wheelbase). Treat real-review output from the offline extractor as a draft to inspect, and match the sheet to the review's model year.
@@ -188,5 +191,16 @@ What the LLM extractor changed in that run: it recovered one claim the rules mis
 Python · FastAPI · PyMuPDF · fastembed (BGE) · Qdrant · ONNX Runtime (DeBERTa NLI) · SQLite · React · Tailwind CSS · Vite
 
 ## 📄 A note on the data
+
+Vehicle photos in `data/vehicle-images/` come from Wikimedia Commons, resized to 1280 px wide:
+
+| Vehicle | Photo | Licence |
+|---|---|---|
+| BMW 330i (G20) | [OWS Photography](https://commons.wikimedia.org/wiki/File:BMW_330i_(G20)_Washington_DC_Metro_Area,_USA_(3).jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| Toyota Corolla Hybrid (E210) | [Alexander-93](https://commons.wikimedia.org/wiki/File:2023_Toyota_Corolla_Hybrid_(E210)_hatchback_IMG_8513.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Toyota Camry Hybrid (XV70) | [Matti Blume](https://commons.wikimedia.org/wiki/File:Toyota_Camry_Hybrid,_Ribnitz-Damgarten_(LRM_20200504_165212).jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Hyundai Elantra (CN7) | [Dinkun Chen](https://commons.wikimedia.org/wiki/File:HYUNDAI_ELANTRA_CN7_China_(2).jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Mercedes-Benz C 300 (W205) | [Bindydad123](https://commons.wikimedia.org/wiki/File:2019_Mercedes-Benz_C-Class_C_300_AMG_Line_(1).jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Nissan Altima (L34) | [Dinkun Chen](https://commons.wikimedia.org/wiki/File:NISSAN_ALTIMA_(L34)_China_(11).jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 
 The Meridian, Kestrel and Voltaire vehicles are fictional and exist only as demo data. The real manufacturer documents are not redistributed here; `scripts/fetch_real_specs.py` downloads them from the official sources. This is a personal project and is not affiliated with any manufacturer.

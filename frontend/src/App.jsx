@@ -145,7 +145,32 @@ function VerdictCard({ v }) {
   );
 }
 
-function Results({ a }) {
+// The spec document's photo of the identified vehicle, preferring the sheet for the same model year.
+function vehicleImage(library, v) {
+  const same = (d) => d.image && d.make === v.make && d.model === v.model;
+  const doc = library.find((d) => same(d) && (!v.year || d.year === v.year)) || library.find(same);
+  return doc?.image ?? null;
+}
+
+function VehiclePhoto({ image, label }) {
+  return (
+    <figure className="w-full shrink-0 sm:w-60">
+      <img src={`/api/vehicle-images/${encodeURIComponent(image.file)}`} alt={label}
+        className="aspect-[4/3] w-full rounded-xl border border-ink-700 object-cover" />
+      <figcaption className="mt-1.5 text-[10px] leading-snug text-ink-400">
+        Photo:{" "}
+        <a className="hover:underline" href={image.source_url} target="_blank" rel="noreferrer">{image.credit}</a>
+        {" · "}
+        {image.license_url
+          ? <a className="hover:underline" href={image.license_url} target="_blank" rel="noreferrer">{image.license}</a>
+          : image.license}
+        {" · via Wikimedia Commons"}
+      </figcaption>
+    </figure>
+  );
+}
+
+function Results({ a, library = [] }) {
   const [filter, setFilter] = useState("all");
   const shown = useMemo(
     () => [...a.verdicts].filter((v) => filter === "all" || v.status === filter)
@@ -153,11 +178,13 @@ function Results({ a }) {
     [a, filter]
   );
   const v = a.vehicle;
+  const image = vehicleImage(library, v);
   return (
     <div className="space-y-5">
       <Panel className="p-5">
         <div className="flex flex-wrap items-start gap-5">
-          <div className="min-w-0 flex-1">
+          {image && <VehiclePhoto image={image} label={[v.year, v.make, v.model, v.trim].filter(Boolean).join(" ")} />}
+          <div className="min-w-0 flex-1 basis-72">
             <Label>{a.source.type} review{a.source.author ? ` · ${a.source.author}` : ""}</Label>
             <h2 className="font-display text-xl font-bold leading-snug">{a.source.title}</h2>
             <div className="mt-3 flex flex-wrap gap-2 text-xs">
@@ -328,7 +355,7 @@ function VerifyTab({ library, llm, onSaved, history, current, setCurrent }) {
       </div>
 
       <div className="min-w-0">
-        {current ? <Results key={current.id} a={current} /> : (
+        {current ? <Results key={current.id} a={current} library={library} /> : (
           <Panel className="flex min-h-96 flex-col items-center justify-center p-10 text-center">
             <div className="font-display text-2xl font-bold">Check what a review claims against what the manufacturer published.</div>
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-ink-400">

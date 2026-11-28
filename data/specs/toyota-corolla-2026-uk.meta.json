@@ -6,5 +6,12 @@
   "title": "Toyota Corolla Technical Specification (Toyota UK media, Jan 2026)",
   "source_url": "https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/260120-Corolla-tech-specs.pdf",
   "file": "toyota-corolla-2026-uk.pdf",
-  "download_url": "https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/260120-Corolla-tech-specs.pdf"
+  "download_url": "https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/260120-Corolla-tech-specs.pdf",
+  "image": {
+    "file": "toyota-corolla-hybrid-e210.jpg",
+    "credit": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2023_Toyota_Corolla_Hybrid_(E210)_hatchback_IMG_8513.jpg"
+  }
 }
